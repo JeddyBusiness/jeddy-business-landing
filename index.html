@@ -120,7 +120,8 @@ let kodi = sawa(q.get("c"));
 try { kodi = localStorage.kodi = kodi || sawa(localStorage.kodi) || crypto.randomUUID().slice(0, 8); } catch { kodi ||= Math.random().toString(16).slice(2, 10).padEnd(8, "0"); }
 const chanzo = /^[a-z]{2,12}$/.test(q.get("s") || "") ? q.get("s") : (/Instagram|TikTok|musical_ly|Bytedance|FBAN|FBAV/i.exec(navigator.userAgent) || ["nyingine"])[0].toLowerCase().replace(/musical_ly|bytedance/, "tiktok").replace(/fban|fbav/, "facebook");
 // Ikishindikana inanyamaza: mteja asizuiwe kamwe na ufuatiliaji.
-const andika = (kind, detail = null) => fetch("https://corgshutouzjyiejuxmx.supabase.co/rest/v1/events", {
+const roboti = navigator.webdriver || /bot|crawl|spider|headless|screenshot|facebookexternalhit/i.test(navigator.userAgent);
+const andika = (kind, detail = null) => !roboti && fetch("https://corgshutouzjyiejuxmx.supabase.co/rest/v1/events", {
   method: "POST", keepalive: true, headers: {apikey: "sb_publishable_j3BMeBdKQOpehJ-GBAr4sQ_mpaz_Bv3", "Content-Type": "application/json", Prefer: "return=minimal"},
   body: JSON.stringify({code: kodi, kind, detail, source: chanzo})}).catch(() => {});
 andika("fungua");
