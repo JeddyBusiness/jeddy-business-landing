@@ -85,6 +85,7 @@ footer{color:#fff;padding-block:32px}footer .in{gap:10px}
   <div class="logo f"><span><img src="alama.webp" width="300" height="206" alt=""></span>Jeddy Business</div>
   <p>WhatsApp au piga: <a href="tel:+255792290526">0792 290 526</a></p>
   <p class="s">Wewe ni kijana unayetaka kujifunza ujuzi wa AI? <a href="https://wa.me/255792290526?text=UJUZI">Tuma UJUZI</a></p>
+  <p class="s">Ukurasa huu unahesabu mibofyo (kufungua, kupakua, WhatsApp) ili tukuhudumie vizuri.</p>
 </div></footer>
 <script>
 // Punguza namba hii kila mtu anapolipa. Ikifika 0, ofa inafungwa yenyewe.
@@ -113,5 +114,24 @@ $("nakili").onclick = async e => {
   try { await navigator.clipboard.writeText("360065937"); e.target.textContent = "Imenakiliwa"; }
   catch { getSelection().selectAllChildren($("num")); e.target.textContent = "Shikilia namba uinakili"; }
 };
+// Ufuatiliaji: ?c= ni kodi ya aliye-comment (inatoka kwenye DM), ?s= ni mtandao (mfano ?s=tiktok kwenye bio), ?wa=MFUMO inapeleka WhatsApp moja kwa moja.
+const q = new URLSearchParams(location.search), sawa = c => /^[0-9a-f]{8}$/.test(c) && c;
+let kodi = sawa(q.get("c"));
+try { kodi = localStorage.kodi = kodi || sawa(localStorage.kodi) || crypto.randomUUID().slice(0, 8); } catch { kodi ||= Math.random().toString(16).slice(2, 10).padEnd(8, "0"); }
+const chanzo = /^[a-z]{2,12}$/.test(q.get("s") || "") ? q.get("s") : (/Instagram|TikTok|musical_ly|Bytedance|FBAN|FBAV/i.exec(navigator.userAgent) || ["nyingine"])[0].toLowerCase().replace(/musical_ly|bytedance/, "tiktok").replace(/fban|fbav/, "facebook");
+// Ikishindikana inanyamaza: mteja asizuiwe kamwe na ufuatiliaji.
+const andika = (kind, detail = null) => fetch("https://corgshutouzjyiejuxmx.supabase.co/rest/v1/events", {
+  method: "POST", keepalive: true, headers: {apikey: "sb_publishable_j3BMeBdKQOpehJ-GBAr4sQ_mpaz_Bv3", "Content-Type": "application/json", Prefer: "return=minimal"},
+  body: JSON.stringify({code: kodi, kind, detail, source: chanzo})}).catch(() => {});
+andika("fungua");
+document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
+  const u = new URL(a.href), t = u.searchParams.get("text");
+  a.href = `${u.origin}${u.pathname}?text=${encodeURIComponent(`${t}\nKodi: ${kodi}`)}`;
+  a.addEventListener("click", () => andika("whatsapp", t.split("\n")[0]));
+});
+$("pakua").addEventListener("click", () => andika("pakua"));
+$("nakili").addEventListener("click", () => andika("nakili"));
+const wa = q.get("wa");
+if (/^[A-Z]{2,12}$/.test(wa)) { andika("whatsapp", wa); location.replace(`https://wa.me/255792290526?text=${encodeURIComponent(`${wa}\nKodi: ${kodi}`)}`); }
 </script>
 </body></html>
