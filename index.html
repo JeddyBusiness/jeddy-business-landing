@@ -12,6 +12,14 @@
 <meta name="theme-color" content="#04104f">
 <link rel="icon" href="alama.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
+<script>
+// Fomu inaonekana kabla ya ukurasa, mara moja tu kwa kila mtu. ?f=1 ni aliyejaza ndani ya Instagram kisha akafungua kwenye browser; ?wa= inaenda WhatsApp.
+{
+  let jina;
+  try { jina = localStorage.jina; } catch {}
+  if (!jina && !/[?&](f=1|wa=[A-Z])/.test(location.search)) document.documentElement.className = "fomu";
+}
+</script>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -44,18 +52,56 @@ h3{font-size:25px}.bei s{font-size:22px;color:#5b668f}.bei b{font-size:60px;disp
 .lipa b{font-size:32px;display:block;line-height:1.3}.lipa button{background:none;border:0;color:#0b47c9;font:700 17px Figtree,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
 .hud{background:#fff}.hud ul{display:grid;gap:10px;text-align:left}
 .hud li{padding-left:34px;position:relative}.hud li:before{content:"";position:absolute;left:6px;top:4px;width:8px;height:14px;border:solid #0b47c9;border-width:0 4px 4px 0;transform:rotate(45deg)}
+.fomu main,.fomu .bar,html:not(.fomu) #fomu{display:none}
+#fomu .kitabu{width:min(34vh,300px,80%)}#fomu h1{font-size:clamp(31px,5vw,48px)}
+#fomu form{color:#04104f;text-align:left;justify-items:stretch;max-width:520px;gap:14px}
+#fomu fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:12px}
+#fomu label{font:800 25px/1.2 Gabarito,sans-serif;text-wrap:balance}
+#fomu input,#fomu textarea{width:100%;min-height:54px;padding:13px 16px;border:2px solid #b9c4e6;border-radius:12px;background:#fff;color:#04104f;font:18px/1.4 Figtree,sans-serif}#fomu textarea{min-height:104px;resize:vertical}
+#fomu input:focus,#fomu textarea:focus{outline:0;box-shadow:none;border-color:#0b47c9}
+progress{appearance:none;width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:#e1e7f8}progress::-webkit-progress-bar{background:#e1e7f8}progress::-webkit-progress-value{background:#ffb70f;transition:width .3s}progress::-moz-progress-bar{background:#ffb70f}
+.chip{display:flex;flex-wrap:wrap;gap:8px}.chip button{border:0;border-radius:22px;background:#e8f0ff;color:#04104f;font:600 16px Figtree,sans-serif;padding:10px 14px;min-height:44px;cursor:pointer;text-align:left}
+.rudi{background:none;border:0;color:#0b47c9;font:700 17px Figtree,sans-serif;min-height:44px;cursor:pointer}.kosa{color:#b3140e;font-weight:700}
+.btn.kwisha{background:#33488f;color:#fff;box-shadow:none;transform:none;cursor:default}
+.lipa ol{margin:12px 0;padding-left:22px;text-align:left;display:grid;gap:8px}.lipa .btn{margin-top:4px;font-size:21px}
 footer{color:#fff;padding-block:32px}footer .in{gap:10px}
 </style>
 </head>
 <body>
 <a class="bar" id="bar" href="#sumaku" hidden>Ofa ya Sumaku 9 inaisha baada ya <b data-saa></b></a>
+<section class="hero" id="fomu"><div class="in">
+  <div class="logo f"><span><img src="alama.webp" width="300" height="206" alt=""></span>Jeddy Business</div>
+  <h1>Kitabu chako kiko tayari. <em>Tufahamiane kwanza.</em></h1>
+  <p>Maswali 4 mafupi, kisha unakipakua bure.</p>
+  <img class="kitabu" src="kitabu-3d.webp" width="1300" height="997" alt="Kitabu cha bure cha Ofa Isiyokataliwa">
+  <form class="kadi" id="form" novalidate>
+    <progress max="4" value="1" aria-hidden="true"></progress>
+    <p class="s" id="hatua" aria-live="polite">Swali 1 kati ya 4</p>
+    <fieldset><label for="f1">Tukuite nani?</label>
+      <input id="f1" autocomplete="name" maxlength="80" placeholder="Jina lako"></fieldset>
+    <fieldset hidden><label for="f2"><span id="salamu"></span>Unafanya biashara gani?</label>
+      <input id="f2" maxlength="160" placeholder="Mfano: nauza viatu vya kike">
+      <p class="s">Bado hujaanza? Andika unachotaka kuanza.</p></fieldset>
+    <fieldset hidden><label for="f3">Ni changamoto gani kubwa inakunyima usingizi, ungetamani tukusaidie kuitatua?</label>
+      <textarea id="f3" maxlength="1000" placeholder="Andika kama unavyomwambia rafiki yako"></textarea>
+      <p class="s">Au gusa inayokuhusu, kisha ongeza maneno yako:</p>
+      <div class="chip"><button type="button">Wanauliza bei, halafu kimya</button><button type="button">Napost lakini sipati wateja</button><button type="button">Sijui kuandika tangazo</button><button type="button">Sina muda wa kupost na kujibu</button></div></fieldset>
+    <fieldset hidden><label for="f4">La mwisho. Namba yako ya WhatsApp?</label>
+      <input id="f4" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="07XX XXX XXX">
+      <p class="s">Tutakuandikia kuhusu changamoto uliyotuambia na jinsi tunavyoweza kusaidia. Hatutampa mtu mwingine namba yako.</p></fieldset>
+    <p class="kosa" id="fkosa" role="alert" hidden></p>
+    <button class="btn" id="fbtn">Endelea</button>
+    <button type="button" class="rudi" id="frudi" hidden>Rudi nyuma</button>
+  </form>
+</div></section>
 <main>
 <section class="hero"><div class="in">
   <div class="logo f"><span><img src="alama.webp" width="300" height="206" alt=""></span>Jeddy Business</div>
+  <p id="karibu" hidden></p>
   <h1>Wateja wanauliza bei, halafu <em>kimya?</em></h1>
   <p>Usishushe bei. Badilisha ofa. Kitabu hiki kinakuonyesha hatua kwa hatua jinsi ya kutengeneza ofa ambayo mteja ataona hasara kuikosa.</p>
   <img class="kitabu" src="kitabu-3d.webp" width="1300" height="997" alt="Kitabu cha Ofa Isiyokataliwa kikiwa na zawadi, sarafu na simu">
-  <a class="btn g" id="pakua" href="Siri-ya-Kusuka-Ofa-Isiyokataliwa.pdf" download="Siri-ya-Kusuka-Ofa-Isiyokataliwa.pdf"><span>Pakua kitabu changu bure</span><small>PDF ya Kiswahili, MB 3. Hakuna fomu.</small></a>
+  <a class="btn g" id="pakua" href="Siri-ya-Kusuka-Ofa-Isiyokataliwa.pdf" download="Siri-ya-Kusuka-Ofa-Isiyokataliwa.pdf"><span>Pakua kitabu changu bure</span><small>PDF ya Kiswahili, MB 3. Unakipakua mara moja.</small></a>
   <p class="s" id="ndani" hidden>Hakifunguki? Bonyeza nukta tatu juu, chagua "Open in browser". Au <a href="https://wa.me/255792290526?text=OFA">tuma OFA WhatsApp</a>.</p>
 </div></section>
 
@@ -63,14 +109,16 @@ footer{color:#fff;padding-block:32px}footer .in{gap:10px}
   <h2>Ofa nzuri bila tangazo kali, hakuna atakayeiona.</h2>
   <div class="saa" data-ofa aria-label="Muda uliobaki"><div><b id="h">48</b>saa</div><div><b id="m">00</b>dakika</div><div><b id="s">00</b>sekunde</div></div>
   <div class="kadi" id="kadi">
-    <p class="asante" id="asante" role="status" hidden><b>Kitabu chako cha bure kinapakuliwa.</b><br><a href="#pakua">Hakijashuka? Rudi juu</a></p>
+    <p class="asante" id="asante" role="status" hidden><b>Kitabu chako cha bure kinapakuliwa.</b><br>Hakijashuka? <a href="https://wa.me/255792290526?text=OFA">Tuma OFA WhatsApp</a>, tutakutumia.</p>
     <img class="s9" src="sumaku-3d.webp" width="1300" height="1358" fetchpriority="low" alt="Ebook ya Sumaku 9 za Kuvuta Utitiri wa Wateja, sumaku na wateja wakiizunguka">
     <h3>Sumaku 9 za Kuvuta Utitiri wa Wateja</h3>
     <p>Fomula 9 za kuandika tangazo lisilopuuzwa, na mfano wa tangazo kwa kila fomula. Ebook ya Kiswahili, unasoma kwenye simu yako.</p>
     <p class="bei f"><s data-ofa>75,000/=</s><b id="bei">30,000/=</b></p>
     <p data-ofa><b>Nafasi <span id="nafasi"></span> tu, ndani ya saa 48 tangu upokee kitabu cha bure.</b> Baada ya hapo bei inarudi 75,000/=.</p>
-    <a class="btn" href="https://wa.me/255792290526?text=SUMAKU">Nitunzie nafasi yangu<small>Tuma SUMAKU WhatsApp</small></a>
-    <div class="lipa">Lipa Namba ya Voda, jina JEDDY BUSINESS<b class="f" id="num">360065937</b><button type="button" id="nakili">Nakili namba</button><br>Tuma screenshot ya malipo WhatsApp, upokee kitabu chako.</div>
+    <button type="button" class="btn" id="lipia">Lipia sasa hivi<small>Upate ebook yako kupitia WhatsApp</small></button>
+    <div class="lipa" id="lipa" hidden>Lipa Namba ya Voda, jina JEDDY BUSINESS<b class="f" id="num">360065937</b><button type="button" id="nakili">Nakili namba</button>
+      <ol><li>Fungua menyu ya malipo ya simu yako, chagua Lipa Namba.</li><li>Weka namba hiyo, kisha kiasi: <strong id="kiasi">30,000/=</strong></li><li>Hakikisha jina ni JEDDY BUSINESS, kisha thibitisha.</li><li>Tutumie screenshot ya malipo, upokee ebook yako.</li></ol>
+      <a class="btn" href="https://wa.me/255792290526?text=SUMAKU%0ANimelipia%20ebook%20ya%20Sumaku%209.%20Natuma%20screenshot.">Nimelipa, natuma screenshot</a></div>
   </div>
 </div></section>
 
@@ -90,7 +138,7 @@ footer{color:#fff;padding-block:32px}footer .in{gap:10px}
   <div class="logo f"><span><img src="alama.webp" width="300" height="206" alt=""></span>Jeddy Business</div>
   <p>WhatsApp au piga: <a href="tel:+255792290526">0792 290 526</a></p>
   <p class="s">Wewe ni kijana unayetaka kujifunza ujuzi wa AI? <a href="https://wa.me/255792290526?text=UJUZI">Tuma UJUZI</a></p>
-  <p class="s">Ukurasa huu unahesabu mibofyo (kufungua, kupakua, WhatsApp) ili tukuhudumie vizuri.</p>
+  <p class="s">Tunahifadhi majibu yako na mibofyo ya ukurasa huu ili tukuhudumie vizuri. Ukitaka tuyafute, tuandikie WhatsApp.</p>
 </div></footer>
 <script>
 // Punguza namba hii kila mtu anapolipa. Ikifika 0, ofa inafungwa yenyewe.
@@ -101,12 +149,13 @@ const SAA48 = 48 * 3600e3, $ = i => document.getElementById(i);
 let mwanzo = Date.now();
 try { mwanzo = +localStorage.ofaMwanzo || (localStorage.ofaMwanzo = mwanzo); } catch {}
 $("nafasi").textContent = NAFASI;
-let kila;
+let kila, amepakua = false;
+try { amepakua = !!localStorage.pakua; } catch {}
 const pigaSaa = () => {
   const s = Math.floor((+mwanzo + SAA48 - Date.now()) / 1000), hai = s > 0 && NAFASI > 0;
   document.querySelectorAll("[data-ofa]").forEach(e => e.hidden = !hai);
-  $("bar").hidden = !hai;
-  $("bei").textContent = hai ? "30,000/=" : "75,000/=";
+  $("bar").hidden = !hai || !amepakua; // apate kitabu chake kwanza, ofa baadaye
+  $("bei").textContent = $("kiasi").textContent = hai ? "30,000/=" : "75,000/=";
   if (!hai) return clearInterval(kila);
   const [h, m, k] = [s / 3600, s / 60 % 60, s % 60].map(v => String(Math.floor(v)).padStart(2, "0"));
   $("h").textContent = h; $("m").textContent = m; $("s").textContent = k;
@@ -114,15 +163,6 @@ const pigaSaa = () => {
 };
 kila = setInterval(pigaSaa, 1000); pigaSaa();
 $("ndani").hidden = !/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(navigator.userAgent);
-$("pakua").onclick = () => {
-  $("pakua").firstElementChild.textContent = "Kinapakuliwa. Pakua tena";
-  $("asante").hidden = false;
-  setTimeout(() => $("kadi").scrollIntoView(), 900); // aone kwanza kuwa kitabu kinapakuliwa
-};
-$("nakili").onclick = async e => {
-  try { await navigator.clipboard.writeText("360065937"); e.target.textContent = "Imenakiliwa"; }
-  catch { getSelection().selectAllChildren($("num")); e.target.textContent = "Shikilia namba uinakili"; }
-};
 // Ufuatiliaji: ?c= ni kodi ya aliye-comment (inatoka kwenye DM), ?s= ni mtandao (mfano ?s=tiktok kwenye bio), ?wa=MFUMO inapeleka WhatsApp moja kwa moja.
 const q = new URLSearchParams(location.search), sawa = c => /^[0-9a-f]{8}$/.test(c) && c;
 let kodi = sawa(q.get("c"));
@@ -139,8 +179,63 @@ document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
   a.href = `${u.origin}${u.pathname}?text=${encodeURIComponent(`${t}\nKodi: ${kodi}`)}`;
   a.addEventListener("click", () => andika("whatsapp", t.split("\n")[0]));
 });
-$("pakua").addEventListener("click", () => andika("pakua"));
-$("nakili").addEventListener("click", () => andika("nakili"));
+
+// Kitabu cha bure kinashuka mara moja tu.
+const kwisha = () => { $("pakua").classList.add("kwisha"); $("pakua").innerHTML = "<span>Umeshapakua kitabu hiki</span><small>Kiangalie kwenye Downloads za simu yako</small>"; };
+if (amepakua) kwisha();
+$("pakua").onclick = e => {
+  if (amepakua) { e.preventDefault(); return $("kadi").scrollIntoView(); }
+  amepakua = true;
+  try { localStorage.pakua = 1; } catch {}
+  andika("pakua");
+  $("asante").hidden = false;
+  setTimeout(() => { kwisha(); pigaSaa(); $("kadi").scrollIntoView(); }, 900); // aone kwanza kuwa kitabu kinapakuliwa
+};
+
+const nakili = async () => {
+  andika("nakili");
+  try { await navigator.clipboard.writeText("360065937"); $("nakili").textContent = "Imenakiliwa"; }
+  catch { getSelection().selectAllChildren($("num")); $("nakili").textContent = "Shikilia namba uinakili"; }
+};
+$("nakili").onclick = nakili;
+$("lipia").onclick = () => { $("lipa").hidden = false; $("lipa").scrollIntoView({block: "center"}); nakili(); };
+
+// Fomu: swali moja kwa wakati. Majibu yakishindwa kutumwa yanabaki kwenye simu na kujaribiwa tena akirudi.
+const tuma = jibu => fetch("https://corgshutouzjyiejuxmx.supabase.co/rest/v1/leads", {
+  method: "POST", keepalive: true, headers: {apikey: "sb_publishable_j3BMeBdKQOpehJ-GBAr4sQ_mpaz_Bv3", "Content-Type": "application/json", Prefer: "return=minimal"}, body: jibu
+}).then(j => { if (j.ok || j.status === 409) delete localStorage.jibu; }).catch(() => {});
+try { if (localStorage.jibu) tuma(localStorage.jibu); } catch {}
+const maswali = [...document.querySelectorAll("#form fieldset")], uwanja = i => $("f" + (i + 1)), jaza = i => uwanja(i).value.trim();
+const simu = t => { t = t.replace(/[^\d+]/g, "").replace(/^(\+|00)/, ""); return /^0[67]\d{8}$/.test(t) ? "255" + t.slice(1) : /^[67]\d{8}$/.test(t) ? "255" + t : /^255[67]\d{8}$/.test(t) || /^(?!255|0)\d{10,15}$/.test(t) ? t : ""; };
+let hatua = 0;
+const onyesha = i => {
+  hatua = i;
+  maswali.forEach((m, n) => m.hidden = n !== i);
+  document.querySelector("progress").value = i + 1;
+  $("hatua").textContent = `Swali ${i + 1} kati ya 4`;
+  $("salamu").textContent = `Karibu, ${jaza(0).split(/\s+/)[0]}. `;
+  $("fbtn").textContent = i === 3 ? "Nipe kitabu changu" : "Endelea";
+  $("frudi").hidden = !i; $("fkosa").hidden = true;
+  uwanja(i).focus({preventScroll: true}); $("form").scrollIntoView({block: "nearest"});
+};
+$("frudi").onclick = () => onyesha(hatua - 1);
+document.querySelector(".chip").onclick = e => { if (e.target.tagName === "BUTTON") { const t = $("f3"); t.value = (t.value.trim() ? t.value.trim() + ". " : "") + e.target.textContent; } };
+const karibisha = jina => { $("karibu").textContent = `Asante, ${jina.split(/\s+/)[0]}. Kitabu chako hiki hapa.`; $("karibu").hidden = false; };
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const kosa = jaza(hatua).length < 2 ? ["Andika jina lako tu, inatosha.", "Andika kwa kifupi unachofanya.", "Andika hata sentensi moja, au gusa moja hapo juu.", "Weka namba yako ya WhatsApp."][hatua]
+    : hatua === 3 && !simu(jaza(3)) ? "Namba haijakamilika. Mfano: 0712 345 678" : "";
+  if (kosa) { $("fkosa").textContent = kosa; $("fkosa").hidden = false; return uwanja(hatua).focus(); }
+  if (hatua < 3) return onyesha(hatua + 1);
+  const h = kodi + [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const jibu = JSON.stringify({id: h, code: kodi, name: jaza(0), business: jaza(1), challenge: jaza(2), phone: simu(jaza(3)), source: chanzo});
+  try { localStorage.jibu = jibu; localStorage.jina = jaza(0); } catch {}
+  tuma(jibu);
+  if (!$("ndani").hidden) { q.set("c", kodi); q.set("f", 1); history.replaceState(null, "", "?" + q); } // asijaze tena akichagua "Open in browser"
+  karibisha(jaza(0));
+  document.documentElement.className = ""; document.activeElement.blur(); scrollTo({top: 0, behavior: "instant"});
+};
+try { if (localStorage.jina) karibisha(localStorage.jina); } catch {}
 const wa = q.get("wa");
 if (/^[A-Z]{2,12}$/.test(wa)) { andika("whatsapp", wa); location.replace(`https://wa.me/255792290526?text=${encodeURIComponent(`${wa}\nKodi: ${kodi}`)}`); }
 </script>
