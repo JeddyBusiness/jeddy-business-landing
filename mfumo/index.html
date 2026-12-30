@@ -58,6 +58,7 @@ progress{appearance:none;width:100%;height:8px;border:0;border-radius:8px;overfl
 .bluu{background:#0b47c9;color:#fff}
 .njia{display:flex;flex-wrap:wrap;gap:18px}.njia li{flex:1 1 300px;background:#fff;color:#04104f;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .njia .ik{width:100%;height:150px;border-radius:0;background:#ffcf5c}.njia li:nth-child(even) .ik{background:#cfe0ff}.njia .ik svg{width:112px;height:112px}
+#kazi .njia li{background:#e8f0ff}#shuhuda{padding-top:0}
 .njia div{padding:20px 22px 24px}.njia b{display:block;font:800 25px/1.15 Gabarito,sans-serif;margin-bottom:6px}
 .ofa{background:#ffb70f}
 .saa{display:flex;gap:10px}.saa div{background:#04104f;color:#fff;border-radius:12px;width:92px;padding:10px 0;font-size:15px;text-align:center}.saa b{display:block;font:800 40px/1 Gabarito,sans-serif}
@@ -70,6 +71,7 @@ progress{appearance:none;width:100%;height:8px;border:0;border-radius:8px;overfl
 .mwisho{margin-top:auto;display:grid;gap:12px}
 .bei{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.bei b{font:800 clamp(46px,6vw,60px)/1 Gabarito,sans-serif}
 .punguzo{background:#d3211a;color:#fff;border-radius:10px;padding:6px 12px;font:800 22px/1.1 Gabarito,sans-serif;transform:rotate(-4deg)}
+.leo{font-size:20px;line-height:1.4}.leo b{color:#b3140e}
 .zawadi{background:#fff2cc;border-radius:12px;padding:12px 16px}
 .shuhuda{display:grid;gap:20px}@media(min-width:900px){.shuhuda{grid-template-columns:repeat(3,1fr)}}
 figure{margin:0;background:#e8f0ff;border-radius:18px;padding:24px;display:grid;gap:14px;align-content:space-between}
@@ -87,7 +89,7 @@ footer{color:#fff}.katikati{justify-items:center;text-align:center}
 </style>
 </head>
 <body>
-<p class="jaribio" id="jaribio" hidden>Toleo la majaribio. Fomu haitumi taarifa popote.</p>
+<p class="jaribio" id="jaribio" hidden>Demo ya landing page. Fomu haitumi taarifa popote.</p>
 
 <section class="hero" id="fomu"><div class="in">
   <div class="logo f"><span><img src="/alama.webp" width="300" height="206" alt=""></span>Jeddy Business</div>
@@ -169,9 +171,20 @@ footer{color:#fff}.katikati{justify-items:center;text-align:center}
   <div class="vifurushi" id="risiti"></div>
 </div></section>
 
+<section class="nyeupe" id="kazi"><div class="in">
+  <h2>Umeshaona mfumo wetu ukifanya kazi</h2>
+  <ul class="njia">
+    <li><span class="ik" data-i="landing"></span><div><b>Umeona ukurasa huu</b>Tumeujenga sisi. Wako utakuwa na jina lako na biashara yako.</div></li>
+    <li><span class="ik" data-i="script"></span><div><b>Umejaza fomu</b>Jina lako na namba yako vimetufikia. Hivyo ndivyo wateja wako watakavyokufikia.</div></li>
+    <li><span class="ik" data-i="comment"></span><div><b>Umepata kitabu</b>Hakuna mtu aliyekutumia kwa mkono. Mfumo umefanya kazi yenyewe.</div></li>
+  </ul>
+  <p class="f" style="font-size:26px;max-width:none">Sasa fikiria mfumo huu ukifanya kazi kwenye biashara yako.</p>
+</div></section>
+
 <section class="nyeupe" id="shuhuda" hidden><div class="in">
   <h2>Wanasemaje waliofanya kazi na sisi?</h2>
   <div class="shuhuda" id="orodha"></div>
+  <p class="s" id="demo" hidden>Majina na maneno haya ni ya demo.</p>
 </div></section>
 
 <section class="bluu lipa" id="lipa"><div class="in">
@@ -230,7 +243,7 @@ document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = IKONI[e.dataset
 
 // Weka hapa maneno ya wateja halisi tu, kwa ruhusa yao: {jina, mahali, biashara, maneno}. Ikiwa tupu, sehemu haionekani.
 const SHUHUDA = [];
-$("shuhuda").hidden = !SHUHUDA.length;
+$("shuhuda").hidden = !SHUHUDA.length; $("demo").hidden = HAI;
 $("orodha").innerHTML = SHUHUDA.map(t => `<figure><blockquote>"${t.maneno}"</blockquote><figcaption>${t.jina}<span>${t.biashara}, ${t.mahali}</span></figcaption></figure>`).join("");
 
 // Jumla ya kila kifurushi ni mara 4 ya bei ya ofa, ndiyo maana punguzo ni 75%. Ukibadilisha bei moja, rekebisha nyingine.
@@ -257,7 +270,7 @@ $("risiti").innerHTML = VIFURUSHI.map(k => {
   return `<article class="risiti" id="${k.id}"><h3>${k.jina}</h3><p>${k.nani}</p><ul>${k.vitu.map(v => `<li><span class="ik">${IKONI[v[0]]}</span><span>${v[1]}</span><b>${sh(v[2])}</b></li>`).join("")}
     <li class="jumla"><span>Ukilipia moja moja</span><b>${sh(k.jumla)}</b></li></ul>
     <div class="mwisho"><p class="zawadi"><b>Zawadi:</b> kitabu cha Sumaku 9, kinauzwa 30,000/=</p>
-    <p data-ofa>Bei ya kifurushi ndani ya saa 48:</p><p class="bei"><b data-bei="${k.id}">${sh(k.ofa)}</b><span class="punguzo" data-ofa>-75%</span></p>
+    <p class="leo" data-ofa>Lakini leo utapata huduma hizi zote kwa bei ya ofa ya punguzo la 75%. <b>Ofa inaisha baada ya saa 48.</b></p><p class="bei"><b data-bei="${k.id}">${sh(k.ofa)}</b><span class="punguzo" data-ofa>-75%</span></p>
     <a class="btn" href="#lipa" data-lipia="${k.id}">${k.btn}<small>Lipia uanze</small></a>
     <p class="swali"><a href="https://wa.me/255624217122?text=${encodeURIComponent(`HUDUMA\nNina swali kuhusu kifurushi ${k.jina}.`)}">Una swali? Tuandikie</a></p></div></article>`;
 }).join("");
