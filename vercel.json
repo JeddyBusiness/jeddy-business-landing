@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "missing": [{"type": "query", "key": "wa"}],
+      "destination": "/mfumo",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)\\.pdf",
