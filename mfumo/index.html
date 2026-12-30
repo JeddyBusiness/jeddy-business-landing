@@ -58,7 +58,10 @@ progress{appearance:none;width:100%;height:8px;border:0;border-radius:8px;overfl
 .bluu{background:#0b47c9;color:#fff}
 .njia{display:flex;flex-wrap:wrap;gap:18px}.njia li{flex:1 1 300px;background:#fff;color:#04104f;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .njia .ik{width:100%;height:150px;border-radius:0;background:#ffcf5c}.njia li:nth-child(even) .ik{background:#cfe0ff}.njia .ik svg{width:112px;height:112px}
-#kazi .njia li{background:#e8f0ff}#shuhuda{padding-top:0}
+#kazi .njia li{background:#e8f0ff}#shuhuda,#mifano{padding-top:0}
+.album{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.album li{flex:0 0 min(300px,82%);scroll-snap-align:start;display:grid;gap:12px;align-content:start}
+.album p b{display:block;font:800 23px/1.2 Gabarito,sans-serif;margin-top:8px}.album img{width:100%;height:auto;border-radius:18px;border:2px solid #cfd8f2}.lebo{display:inline-block;background:#ffb70f;border-radius:8px;padding:2px 12px;font-weight:700;font-size:16px}
+.mishale{display:flex;gap:12px}.mishale button{width:52px;height:52px;border:0;border-radius:50%;background:#0b47c9;color:#fff;font-size:24px;cursor:pointer}
 .njia div{padding:20px 22px 24px}.njia b{display:block;font:800 25px/1.15 Gabarito,sans-serif;margin-bottom:6px}
 .ofa{background:#ffb70f}
 .saa{display:flex;gap:10px}.saa div{background:#04104f;color:#fff;border-radius:12px;width:92px;padding:10px 0;font-size:15px;text-align:center}.saa b{display:block;font:800 40px/1 Gabarito,sans-serif}
@@ -181,10 +184,22 @@ footer{color:#fff}.katikati{justify-items:center;text-align:center}
   <p class="f" style="font-size:26px;max-width:none">Sasa fikiria mfumo huu ukifanya kazi kwenye biashara yako.</p>
 </div></section>
 
+<section class="nyeupe" id="mifano"><div class="in">
+  <h2>Hivi ndivyo mfumo unavyoweza kukusaidia</h2>
+  <p>Haya ni <b>mazungumzo ya mfano</b>, si ya wateja halisi. Yanaonyesha kazi ya kila huduma kwenye biashara tofauti.</p>
+  <ul class="album" id="album" tabindex="0" aria-label="Mazungumzo ya mfano">
+    <li><p><span class="lebo">Mfano</span><b>Maneno sahihi</b>Muuza keki, Sinza</p><img src="/mfumo/mfano-1.webp" width="720" height="1213" loading="lazy" alt="Mazungumzo ya mfano ya WhatsApp: Maneno sahihi, Muuza keki, Sinza"></li>
+    <li><p><span class="lebo">Mfano</span><b>Video ya kazi yako</b>Fundi sofa, Arusha</p><img src="/mfumo/mfano-2.webp" width="720" height="1175" loading="lazy" alt="Mazungumzo ya mfano ya WhatsApp: Video ya kazi yako, Fundi sofa, Arusha"></li>
+    <li><p><span class="lebo">Mfano</span><b>Landing page yenye fomu</b>Real estate, Moshi</p><img src="/mfumo/mfano-3.webp" width="720" height="1138" loading="lazy" alt="Mazungumzo ya mfano ya WhatsApp: Landing page yenye fomu, Real estate, Moshi"></li>
+    <li><p><span class="lebo">Mfano</span><b>Majibu ya Instagram</b>Salon, Mwanza</p><img src="/mfumo/mfano-4.webp" width="720" height="1145" loading="lazy" alt="Mazungumzo ya mfano ya WhatsApp: Majibu ya Instagram, Salon, Mwanza"></li>
+    <li><p><span class="lebo">Mfano</span><b>Sponsored ads</b>Muuza viatu, Dodoma</p><img src="/mfumo/mfano-5.webp" width="720" height="1289" loading="lazy" alt="Mazungumzo ya mfano ya WhatsApp: Sponsored ads, Muuza viatu, Dodoma"></li>
+  </ul>
+  <div class="mishale"><button type="button" id="nyuma" aria-label="Picha iliyotangulia">&#8592;</button><button type="button" id="mbele" aria-label="Picha inayofuata">&#8594;</button></div>
+</div></section>
+
 <section class="nyeupe" id="shuhuda" hidden><div class="in">
   <h2>Wanasemaje waliofanya kazi na sisi?</h2>
   <div class="shuhuda" id="orodha"></div>
-  <p class="s" id="demo" hidden>Majina na maneno haya ni ya demo.</p>
 </div></section>
 
 <section class="bluu lipa" id="lipa"><div class="in">
@@ -241,9 +256,12 @@ const IKONI = {
 };
 document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = IKONI[e.dataset.i]);
 
+const songa = n => $("album").scrollBy({left: n * ($("album").firstElementChild.offsetWidth + 20), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth"});
+$("nyuma").onclick = () => songa(-1); $("mbele").onclick = () => songa(1);
+
 // Weka hapa maneno ya wateja halisi tu, kwa ruhusa yao: {jina, mahali, biashara, maneno}. Ikiwa tupu, sehemu haionekani.
 const SHUHUDA = [];
-$("shuhuda").hidden = !SHUHUDA.length; $("demo").hidden = HAI;
+$("shuhuda").hidden = !SHUHUDA.length;
 $("orodha").innerHTML = SHUHUDA.map(t => `<figure><blockquote>"${t.maneno}"</blockquote><figcaption>${t.jina}<span>${t.biashara}, ${t.mahali}</span></figcaption></figure>`).join("");
 
 // Jumla ya kila kifurushi ni mara 4 ya bei ya ofa, ndiyo maana punguzo ni 75%. Ukibadilisha bei moja, rekebisha nyingine.
