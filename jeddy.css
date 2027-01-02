@@ -1,0 +1,188 @@
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(Figtree-400.woff) format('woff')}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(Figtree-700.woff) format('woff')}
+@font-face{font-family:Gabarito;font-weight:800;font-display:swap;src:url(Gabarito-800.woff) format('woff')}
+
+:root{
+  --ink:#102e51;
+  --blue:#075b99;
+  --sky:#daf1ff;
+  --pale:#edf8ff;
+  --line:#b1d9f3;
+  --white:#fff;
+  --green:#087845;
+  --green-hover:#055e36;
+  --shadow:0 12px 32px rgba(13,78,123,.09);
+}
+body,main .hero,.hero,section.hero#fomu,.bluu,section.lipa,footer{background:var(--sky);color:var(--ink)}
+h1,h2,h3,.logo,.btn{letter-spacing:-.033em}
+h1{line-height:1.04}
+h1 em,.headcopy h1 em{font-style:normal;color:var(--blue)}
+h1,h2,h3,.headcopy p,#karibu,.njiani a{overflow-wrap:anywhere}
+.logo{font-size:24px}
+.logo span{background:white;border-radius:9px}
+.logo img{height:35px}
+.hero .logo{padding-bottom:16px;border-bottom:1px solid var(--line);width:100%;margin-bottom:16px}
+section.hero#fomu{padding-block:clamp(18px,3vw,36px) clamp(30px,4vw,52px)}
+#fomu .in{display:grid;justify-items:stretch;text-align:left}
+.headcopy{display:grid;align-content:center;align-self:center;justify-items:start;gap:22px}
+.headcopy p{font-size:clamp(18px,1.8vw,21px);line-height:1.44;max-width:32em}
+.headcopy .lead{font-weight:700;font-size:18px;line-height:1.35;color:var(--blue)}
+#fomu .headcopy h1{font-size:clamp(40px,5vw,62px);text-wrap:balance;max-width:16ch;letter-spacing:-.037em}
+.kadi,.risiti,.hud,.nyeupe,.ofa,.ni li,.lipa .kadi,.lipa:not(section),figure{background:white;color:var(--ink)}
+.kadi,.risiti,figure{border:1px solid var(--line);box-shadow:var(--shadow)}
+#fomu #form{color:var(--ink);width:100%;max-width:none;margin:0;align-self:center;padding:27px 30px;gap:14px;min-width:0}
+#form h2{font-size:33px;line-height:1.06}
+#form .s{font-size:16px;line-height:1.42}
+#form .cover{display:flex;align-items:center;gap:19px}
+#form .thumb{display:block;width:110px;flex:none;height:auto}
+#form .cap{font-size:13px;letter-spacing:.095em;font-weight:700;text-transform:uppercase;margin-bottom:7px;color:var(--blue)}
+#form label{font-size:22px;line-height:1.2}
+#form fieldset{gap:9px}
+#form input,#form textarea{background:white;color:var(--ink);border:1.5px solid #7296af;border-radius:10px}
+#form ::placeholder{color:#47647b;opacity:1}
+#form input:focus,#form textarea:focus{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:2px;box-shadow:none}
+progress{display:block;background:var(--sky);border:0;height:7px;color:var(--blue);margin-top:4px}
+progress::-webkit-progress-bar{background:var(--sky)}
+progress::-webkit-progress-value{background:var(--blue)}
+progress::-moz-progress-bar{background:var(--blue)}
+#hatua{font-weight:700;margin-top:-4px;color:var(--blue)}
+.kosa{color:var(--ink)}
+.kosa::before{content:"! ";font-weight:700}
+.btn,.btn.g,.btn.kwisha,.mishale button,.njiani a,.chip button,.rudi,.lipa button,.lipa .kadi button.rudi{
+ background:var(--green);color:white;border:0;box-shadow:none;text-decoration:none;
+}
+.btn,.btn.g{border-radius:12px;padding:15px 16px;font-size:22px;min-height:54px}
+.btn small{letter-spacing:0}
+.btn.g:active,.btn:active{box-shadow:none;transform:translateY(1px)}
+.btn.join{display:inline-flex;justify-content:center;align-items:center;gap:12px;width:auto;max-width:100%;font-size:22px;line-height:1.12;padding:15px 23px;min-height:60px;letter-spacing:-.025em;box-shadow:0 5px 14px rgba(8,120,69,.16)}
+.btn.join svg{width:30px;height:30px;flex:none}
+.btn.join small{font-size:15px;line-height:1.2;font-weight:600}
+.btn.join span{text-align:left}
+.chip button,.rudi,.lipa button,.lipa .kadi button.rudi{font-weight:700;padding:10px 15px;border-radius:12px;min-height:44px}
+.chip button{font-size:16px}
+.njiani a{padding:12px 19px;border-radius:12px}
+.njiani :is(a,span):before{display:none}
+@media(hover:hover){
+ .btn:hover,.btn.g:hover,.mishale button:hover,.chip button:hover,.rudi:hover,.lipa button:hover,.lipa .kadi button.rudi:hover,.njiani a:hover{background:var(--green-hover);filter:none}
+}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;box-shadow:0 0 0 4px white}
+.bar{position:static;background:white;color:var(--ink);border-bottom:1px solid var(--line)}
+.bar .sasa{color:var(--blue)}
+.ofa{border-block:1px solid var(--line)}
+.ni li{border-bottom:1px solid var(--line);border-radius:0;padding-inline:0}
+.ni li:before{content:'✓';margin-right:10px;font-weight:700;color:var(--blue)}
+.risiti{border-radius:18px;padding:24px;mask:none;-webkit-mask:none}
+.risiti li,details,.hud li:before{border-color:var(--line)}
+.hud li:before{border-color:var(--green)}
+.risiti h3{font-size:28px}
+.ik,.asante,.saa div,.punguzo{background:var(--sky);color:var(--ink)}
+.ik{width:43px;height:43px}
+.ik svg{width:39px;height:39px}
+.saa{max-width:100%}
+.saa div{min-width:0;flex-shrink:1}
+.kata,.bei s{text-decoration-color:var(--ink);color:var(--ink);font-size:32px}
+.punguzo{transform:none}
+.album img{border:1px solid var(--line)}
+.hatua li:before{color:var(--ink);background:white}
+.namba,.lipa b{overflow-wrap:anywhere}
+.s9,.kitabu{object-fit:contain}
+#kitabu .kitabu{max-width:310px}
+#kitabu .kadi{align-self:center}
+#juu .in{gap:18px}
+#juu .join{justify-self:start}
+#juu h1{font-size:clamp(34px,4vw,50px)}
+#juu .in>p{max-width:40em}
+footer{border-top:1px solid var(--line);padding-block:42px}
+footer h2{max-width:19em}
+footer p{max-width:40em}
+.fomu footer{background:white;padding-block:24px}
+.fomu footer .in{gap:14px}
+.fomu footer .baada,.fomu footer .join{display:none}
+.fomu footer p{font-size:16px}
+@media(min-width:900px){
+ #fomu .in{max-width:1110px;grid-template-columns:1.12fr 1fr;gap:18px 58px;align-items:start}
+ #fomu .logo{grid-column:1/-1}
+ #fomu #form{grid-area:2/2/3/3}
+ #fomu .headcopy{grid-area:2/1}
+}
+@media(max-width:899px){
+ #fomu .in{max-width:570px;gap:18px}
+ #fomu .logo{margin:0;padding-bottom:15px}
+ .hero .logo{font-size:21px}
+ .logo img{height:29px}
+ .headcopy{gap:12px}
+ .headcopy .lead{font-size:16px}
+ #fomu .headcopy h1{font-size:clamp(34px,9.4vw,46px)}
+ .headcopy p{font-size:17px;line-height:1.36}
+ .btn.join{width:100%;font-size:clamp(16px,4.8vw,20px);gap:9px;padding:12px 9px}
+ .btn.join svg{width:25px;height:25px}
+ .btn.join small{font-size:14px}
+ #fomu #form{padding:18px 20px;gap:9px}
+ #form h2{font-size:26px}
+ #form .s{font-size:15.5px;line-height:1.32}
+ #form .cap{font-size:12px}
+ #form .thumb{width:68px}
+ #form .cover{gap:12px}
+ #form .btn{min-height:50px;padding-block:11px}
+ .risiti{padding:20px}
+ .saa div{flex:1 1 0;max-width:96px}
+ #kitabu .kadi{grid-row:3}
+ #kitabu .kitabu{grid-row:4}
+}
+@media(max-width:380px){
+ section,footer{padding-inline:15px}
+ #fomu #form,.kadi,.risiti{padding:15px}
+ #form .thumb{width:62px}
+ #form h2{font-size:23px}
+ #form .cap{font-size:11px}
+ .btn.join small{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}progress::-webkit-progress-value{transition:none}}
+.fomu body{background:white}
+
+#form input,#form textarea{scroll-margin-block:86px}
+#juu #haraka{justify-self:start;width:fit-content;max-width:100%}
+@media(max-width:899px){#juu #haraka{width:100%;font-size:19px}}
+
+/* Mazungumzo ya WhatsApp */
+.fomu .baada{display:none}
+#mazungumzo{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+#mazungumzo .in{gap:15px;text-align:center;max-width:1080px}
+.mishale{display:flex;align-items:center;justify-content:center;gap:10px;margin-block:4px}
+.mishale button{width:44px;height:44px;border-radius:50%;font:700 24px/1 system-ui;cursor:pointer}
+#kichwa-mazungumzo{font-size:clamp(27px,3.3vw,40px);max-width:34ch;line-height:1.1;text-wrap:balance;margin-inline:12px}
+.mishale button{flex:none}
+@media(max-width:660px){
+ .mishale{flex-wrap:wrap;gap:12px 18px}
+ #kichwa-mazungumzo{order:-1;flex:0 0 100%;margin:0 auto 4px;max-width:none}
+}
+.album{--picha:3;display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:start}
+.album::-webkit-scrollbar{display:none}
+.album li{display:flex;flex-direction:column;flex:0 0 calc((100% + 18px) / var(--picha) - 18px);scroll-snap-align:start;border-radius:18px;background:var(--pale);border:1px solid var(--line);padding:0 8px 8px}
+.album .maelezo{padding:17px 9px 16px;text-align:left}
+.album p{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:var(--blue);font-size:15px;line-height:1.35}
+.album p span{white-space:nowrap}
+.album h2{margin-top:9px;font-size:clamp(21px,2.05vw,24px);line-height:1.13;letter-spacing:-.025em;text-wrap:pretty}
+@media(min-width:661px){
+  .album{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% + 18px) / var(--picha) - 18px);grid-template-rows:auto auto;row-gap:0}
+  .album li{grid-row:span 2;display:grid;grid-template-rows:subgrid;align-self:stretch}
+  .album .panua{align-self:start}
+}
+.album .panua{display:block;background:var(--green);color:white;width:100%;font:700 16px/1.3 Figtree,sans-serif;cursor:zoom-in;border-radius:12px;padding:0;border:0;overflow:hidden}
+.album img{display:block;width:100%;height:auto;border:none}
+.panua:after{content:"Kuza picha";display:block;padding:12px 6px}
+.album .panua:hover,#funga:hover{background:var(--green-hover)}
+#picha-kubwa{padding:0;border:0;margin:auto;background:white;color:var(--ink);border-radius:14px;width:min(720px,97vw);max-width:97vw;max-height:94dvh;overscroll-behavior:contain}
+#picha-kubwa::backdrop{background:rgb(6 27 51 / .78)}
+#picha-kubwa img{width:100%;height:auto;display:block}
+.vichwa{line-height:1.25;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;position:sticky;top:0;background:var(--pale);font-size:16px}
+#funga{flex-shrink:0;background:var(--green);border:none;border-radius:10px;color:white;padding:10px 16px;min-height:44px;font:700 16px Figtree,sans-serif;cursor:pointer}
+body:has(#picha-kubwa[open]){overflow:hidden}
+@media(max-width:999px){.album{--picha:2}}
+@media(max-width:660px){
+ .album{--picha:1;max-width:100%;width:100%}
+ #mazungumzo .in{max-width:440px;gap:12px}
+ .album h2{font-size:clamp(21px,5.7vw,25px)}
+ .album .maelezo{padding:14px 7px}
+ .album p{font-size:14px}
+}
