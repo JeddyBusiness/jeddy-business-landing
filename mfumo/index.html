@@ -151,7 +151,7 @@ footer{color:#fff}.katikati{justify-items:center;text-align:center}
     <div class="mwisho">
       <p class="leo" data-ofa>Thamani halisi ya huduma zote:<s class="kata">800,000/=</s>Kwa sasa unazipata zote kwa bei ya ofa:</p>
       <p class="bei"><b id="bei">200,000/=</b><span class="punguzo" data-ofa>-75%</span></p>
-      <a class="btn" href="#lipa" id="nataka">Nataka mfumo huu</a>
+      <a class="btn" href="https://wa.me/255624217122" id="nataka">Nataka mfumo huu</a>
       <p class="swali"><a href="https://wa.me/255624217122?text=HUDUMA%0ANina%20swali%20kuhusu%20Mfumo%20wa%20Mauzo.">Una swali? Tuandikie WhatsApp</a></p>
       <p class="swali"><a href="#kitabu">Kwanza nipe kitabu changu</a></p>
     </div>
@@ -214,7 +214,7 @@ footer{color:#fff}.katikati{justify-items:center;text-align:center}
 
 <footer><div class="in katikati">
   <h2>Kesho mteja mwingine atatafuta. Atakuona?</h2>
-  <a class="btn g" id="chini" href="#ofa">Nataka mfumo huu</a>
+  <a class="btn g" id="chini" href="#fomu">Nataka mfumo huu</a>
   <p>WhatsApp au piga: <a href="tel:+255624217122">0624 217 122</a></p>
   <p class="f" style="font-size:22px">Jifunze&nbsp;Ujuzi. Tumia&nbsp;AI. Jenga&nbsp;Fursa.</p>
 </div></footer>
@@ -248,9 +248,13 @@ let hai = true;
 const wekaBei = () => {
   const b = sh(hai ? OFA : KAWAIDA);
   $("bei").textContent = $("lkiasi").textContent = b;
+  $("nataka").href = `https://wa.me/255624217122?text=${encodeURIComponent(`Habari Jeddy Business. Nataka kutengenezewa Mfumo wa Mauzo kwa ${b}. Naomba maelekezo ya kulipia.\nKodi: ${kodi}`)}`;
+  if (document.documentElement.className !== "fomu") $("chini").href = $("nataka").href; // kabla ya fomu inampeleka kwenye fomu
   $("lwa").href = `https://wa.me/255624217122?text=${encodeURIComponent(`HUDUMA\nNimelipia Mfumo wa Mauzo, ${b}. Natuma screenshot.\nKodi: ${kodi}`)}`;
 };
-$("nataka").onclick = () => $("lipa").hidden = false;
+// Inafungua WhatsApp; akirudi kwenye ukurasa anakuta Lipa Namba.
+$("nataka").onclick = () => { $("lipa").hidden = false; }; // mabano: onclick ikirudisha false link haifunguki
+$("chini").onclick = () => { if (document.documentElement.className !== "fomu") { $("lipa").hidden = false; andika("whatsapp", "HUDUMA"); } };
 
 // Saa inaanza ukurasa unapofunguka baada ya fomu, na hairudi mwanzo akirefresh.
 // mfumoOfa ni saa ya ofa ya 2 Jan 2027 (kifurushi kimoja); ofa mpya ya kweli ipewe jina jipya.
@@ -329,7 +333,7 @@ $("frudi").onclick = () => onyesha(hatua - 1);
 document.querySelector(".chip").onclick = e => { if (e.target.tagName === "BUTTON") { const t = $("f3"); t.value = (t.value.trim() ? t.value.trim() + ". " : "") + e.target.textContent; } };
 const karibisha = jina => {
   if (jina) $("karibu").textContent = `Asante, ${jina.split(/\s+/)[0]}. Kitabu chako kiko tayari.`;
-  document.documentElement.className = ""; anzaSaa();
+  document.documentElement.className = ""; wekaBei(); anzaSaa();
 };
 $("form").onsubmit = e => {
   e.preventDefault();
