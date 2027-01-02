@@ -70,7 +70,8 @@ progress{appearance:none;width:100%;height:8px;border:0;border-radius:8px;overfl
 .mwisho{margin-top:auto;display:grid;gap:12px}
 .bei{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.bei b{font:800 clamp(46px,6vw,60px)/1 Gabarito,sans-serif}
 .punguzo{background:#d3211a;color:#fff;border-radius:10px;padding:6px 12px;font:800 22px/1.1 Gabarito,sans-serif;transform:rotate(-4deg)}
-.leo{font-size:20px;line-height:1.4}.leo b{color:#b3140e}
+.leo{font-size:20px;line-height:1.4}.kata{display:block;width:max-content;margin:4px 0 8px;font:800 clamp(38px,5vw,46px)/1.1 Gabarito,sans-serif;color:#55618f;text-decoration:line-through #d3211a 5px}
+.bar s{text-decoration-thickness:2px}.bar .sasa{font-size:20px;color:#ffdf6b;margin-right:6px}
 .shuhuda{display:grid;gap:20px}@media(min-width:900px){.shuhuda{grid-template-columns:repeat(3,1fr)}}
 figure{margin:0;background:#e8f0ff;border-radius:18px;padding:24px;display:grid;gap:14px;align-content:space-between}
 blockquote{margin:0}figcaption{font-weight:700}figcaption span{display:block;font-weight:400}
@@ -115,7 +116,7 @@ footer{color:#fff}.katikati{justify-items:center;text-align:center}
     <button type="button" class="rudi" id="frudi" hidden>Rudi nyuma</button>
   </form>
 </div></section>
-<a class="bar" id="bar" href="#ofa"><b>Punguzo la 75%</b> linaisha baada ya <b data-saa>48:00:00</b></a>
+<a class="bar" id="bar" href="#ofa"><s>800,000</s> <b class="sasa">200,000/=</b> Ofa inaisha: <b data-saa>48:00:00</b></a>
 <main>
 <section class="hero" id="juu"><div class="in" style="display:grid;grid-template-columns:minmax(0,1fr)">
   <div class="logo f"><span><img src="/alama.webp" width="300" height="206" alt=""></span>Jeddy Business</div>
@@ -148,7 +149,7 @@ footer{color:#fff}.katikati{justify-items:center;text-align:center}
       <li><span class="ik" data-i="ripoti"></span><span>Ripoti kila wiki: wangapi wameona, wangapi wameacha namba</span></li>
     </ul>
     <div class="mwisho">
-      <p class="leo" data-ofa>Gharama ya huduma zote: <s>800,000/=</s><br>Leo unazipata zote kwa:</p>
+      <p class="leo" data-ofa>Thamani halisi ya huduma zote:<s class="kata">800,000/=</s>Kwa sasa unazipata zote kwa bei ya ofa:</p>
       <p class="bei"><b id="bei">200,000/=</b><span class="punguzo" data-ofa>-75%</span></p>
       <a class="btn" href="#lipa" id="nataka">Nataka mfumo huu</a>
       <p class="swali"><a href="https://wa.me/255624217122?text=HUDUMA%0ANina%20swali%20kuhusu%20Mfumo%20wa%20Mauzo.">Una swali? Tuandikie WhatsApp</a></p>
@@ -252,6 +253,7 @@ const wekaBei = () => {
 $("nataka").onclick = () => $("lipa").hidden = false;
 
 // Saa inaanza ukurasa unapofunguka baada ya fomu, na hairudi mwanzo akirefresh.
+// mfumoOfa ni saa ya ofa ya 2 Jan 2027 (kifurushi kimoja); ofa mpya ya kweli ipewe jina jipya.
 // shortcut: kumbukumbu ni ya browser moja, tumia seva mauzo yakizidi kuhakikiwa kwa mkono.
 let mwanzo, kila;
 const pigaSaa = () => {
@@ -266,7 +268,7 @@ const pigaSaa = () => {
 };
 const anzaSaa = () => {
   mwanzo = Date.now();
-  try { mwanzo = +localStorage.mfumoMwanzo || (localStorage.mfumoMwanzo = mwanzo); } catch {}
+  try { mwanzo = +localStorage.mfumoOfa || (localStorage.mfumoOfa = mwanzo); } catch {}
   kila = setInterval(pigaSaa, 1000); pigaSaa();
 };
 
